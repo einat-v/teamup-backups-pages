@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>TeamUp Backups — Privacy</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0B0814; color: #E9E6F5;
+        font: 16px/1.6 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+      h1 { font-size: 26px; margin: 0 0 4px; }
+      h2 { font-size: 17px; margin: 28px 0 6px; color: #C9C2EC; }
+      .muted { color: #9D96B8; }
+      a { color: #A78BFA; }
+      code { background: #1A1430; padding: 1px 6px; border-radius: 6px; }
+      footer { margin-top: 40px; font-size: 13px; color: #6F6A86; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>TeamUp Backups — Privacy</h1>
+      <p class="muted">Last updated: 2026-12-02. Applies to the internal TeamUp Backups automation only.</p>
+
+      <h2>Who operates this</h2>
+      <p>
+        TeamUp Backups is a private, single-operator automation run by the TeamUp project owner. It is not a
+        public service, has no user accounts, and collects no information from any member of the public.
+      </p>
+
+      <h2>Google account data it accesses</h2>
+      <p>
+        The automation uses the Google <code>drive.file</code> OAuth scope against the operator's own Google
+        account. Under this scope it can access <strong>only the files the application creates, or that the
+        operator explicitly authorizes for it</strong> (the backup archives). It does <strong>not</strong>
+        read, list, download, or modify any other files in the Drive, and it requests no other Google data.
+      </p>
+
+      <h2>What the backups contain and how they're protected</h2>
+      <p>
+        The archives are backups of TeamUp's own systems — its application database and its source code. The
+        database may contain data belonging to TeamUp's users; that data is backed up solely to protect it
+        against loss. Every archive is <strong>encrypted with AES-256 and authenticated with HMAC-SHA-256
+        before it leaves the build runner</strong>. The encryption keys are held only by the operator (in a
+        password manager); Google and any other third party receive only opaque encrypted files.
+      </p>
+
+      <h2>Encryption keys & credentials</h2>
+      <p>
+        The AES-256 encryption passphrase and the credentials the automation uses (the Google OAuth token and
+        the database connection secret) are stored in the operator's password manager (<strong>Proton
+        Pass</strong>) and as <strong>restricted GitHub Actions secrets</strong> that are readable only by the
+        automation's own backup workflows. They are never written into the backup archives, never committed to
+        source control, and never shared with any third party. Without the passphrase, the archives cannot be
+        decrypted by anyone — including Google.
+      </p>
+
+      <h2>Sharing, selling, analytics</h2>
+      <p>
+        No data is sold, shared with third parties, or used for advertising or analytics. The encrypted
+        archives reside only in the operator's private Google Drive folder, which is not shared.
+      </p>
+
+      <h2>Retention</h2>
+      <p>
+        Database backups are retained for 30 days and source-code backups for 60 days, after which they are
+        automatically deleted. Backups can be deleted sooner by the operator at any time.
+      </p>
+
+      <h2>Revoking access</h2>
+      <p>
+        The operator can revoke this automation's access at any time at
+        <a href="https://myaccount.google.com/permissions">Google account permissions</a>, which immediately
+        stops all further Drive access.
+      </p>
+
+      <h2>Contact</h2>
+      <p><a href="mailto:TeamUpOfficialSupport@gmail.com">TeamUpOfficialSupport@gmail.com</a></p>
+
+      <p><a href="index.html">Home</a> · <a href="terms.html">Terms</a></p>
+      <footer>TeamUp Backups — internal operations tooling.</footer>
+    </main>
+  </body>
+</html>

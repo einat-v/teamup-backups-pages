@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>TeamUp Backups — internal automation</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0B0814; color: #E9E6F5;
+        font: 16px/1.6 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+      h1 { font-size: 28px; margin: 0 0 8px; }
+      h2 { font-size: 18px; margin: 32px 0 8px; color: #C9C2EC; }
+      .muted { color: #9D96B8; }
+      a { color: #A78BFA; }
+      code { background: #1A1430; padding: 1px 6px; border-radius: 6px; }
+      footer { margin-top: 40px; font-size: 13px; color: #6F6A86; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>TeamUp Backups</h1>
+      <p class="muted">Internal backup automation for the TeamUp project — not a consumer product.</p>
+
+      <h2>What this is</h2>
+      <p>
+        TeamUp Backups is a private, automated utility operated by the TeamUp project owner. It creates
+        <strong>encrypted off-site backups</strong> of TeamUp's own operational data (its database and its
+        source code) and stores them in the operator's own private Google Drive, so the project can be
+        recovered if its primary systems are lost.
+      </p>
+      <p>
+        It is a single-operator automation with <strong>no sign-ups, no accounts, and no end users</strong>.
+        It is operated independently of, and is not part of, the consumer TeamUp application.
+      </p>
+
+      <h2>How it uses Google Drive</h2>
+      <p>
+        It authenticates to the operator's Google account using the <code>drive.file</code> scope, which
+        limits access to <strong>only the files the application creates, or that the operator explicitly
+        authorizes for it</strong>. It cannot read, list, or modify any other files in the Drive. Backup
+        archives are encrypted with AES-256 (and authenticated with HMAC-SHA-256) before upload; the
+        encryption keys are held only by the operator, never by Google or any third party.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Operated by the TeamUp project owner. Contact: <a href="mailto:TeamUpOfficialSupport@gmail.com">TeamUpOfficialSupport@gmail.com</a>.</p>
+
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <footer>TeamUp Backups — internal operations tooling. Not affiliated with any public service offering.</footer>
+    </main>
+  </body>
+</html>
